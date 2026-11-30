@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucy | Developer Portfolio</title>
+  <link rel="icon" type="image/png" href="img/wni98.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="boot-screen" aria-live="polite">
+    <p>Starting Bimbows 95...</p>
+    <p class="boot-cursor">_</p>
+  </div>
+
+  <div id="bsod" aria-hidden="true">
+    <p class="bsod-title">Bimbows</p>
+    <p>A simulated system error has occurred.</p>
+    <p>Press any key to return to the desktop.</p>
+    <p>_</p>
+  </div>
+
+  <div id="desktop">
+    <div id="desktop-icons" aria-label="Desktop icons"></div>
+
+    <div id="start-menu" class="window" aria-hidden="true">
+      <div class="start-menu-shell">
+        <div class="start-rail" aria-hidden="true">
+          <span class="start-rail-windows">Bimbows</span><span class="start-rail-version">95</span>
+        </div>
+        <div class="start-menu-body">
+          <ul id="start-menu-items" role="listbox" aria-label="Programs"></ul>
+          <div class="start-menu-separator" role="separator"></div>
+          <div class="start-find">
+            <img src="https://win98icons.alexmeub.com/icons/png/search_file-0.png" alt="" />
+            <label for="start-search">Find:</label>
+            <input id="start-search" type="text" placeholder="Program name" autocomplete="off" />
+          </div>
+          <div class="start-menu-separator" role="separator"></div>
+          <button id="start-restart" class="start-menu-launch" type="button">
+            <img src="https://win98icons.alexmeub.com/icons/png/shut_down_with_computer-0.png" alt="" />
+            <span class="start-item-label">Restart...</span>
+          </button>
+          <button id="start-shutdown" class="start-menu-launch" type="button">
+            <img src="https://win98icons.alexmeub.com/icons/png/shut_down_normal-0.png" alt="" />
+            <span class="start-item-label">Shut Down...</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-about theme-about" id="windowIntro" data-app-id="about">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/address_book_user.png" alt="" class="title-bar-icon" />
+          <span>About Lucy</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body about-body">
+        <img class="img-pfp" src="https://cdn.discordapp.com/avatars/1278647946094837802/66c4654df251caea764ef4e96f276249.webp" alt="Lucy profile" />
+        <p class="text-pfp">Hi, I'm Lucy</p>
+        <p class="text-desc">I'm a non-binary developer based in Germany.</p>
+        <p class="text-desc">Explore my projects or try the built-in terminal.</p>
+        <div class="buttons-intro about-actions">
+          <button class="link-btn" data-launch-app="featured-projects">Featured Projects</button>
+          <button class="link-btn" data-launch-app="contact">Contact</button>
+          <button class="link-btn" data-url="https://github.com/lroe13">GitHub</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-about-details theme-about-details" id="windowIntro2" data-app-id="about-details">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/address_book_pad_users.png" alt="" class="title-bar-icon" />
+          <span>About This Portfolio</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <menu role="tablist">
+          <li role="tab" aria-selected="true"><a href="#">Overview</a></li>
+        </menu>
+        <div class="window info-panel" role="tabpanel">
+          <div class="window-body">
+            <p>I built this retro desktop for the web.</p>
+            <ul>
+              <li>Draggable windows and a Start menu</li>
+              <li>Terminal with a virtual file system</li>
+              <li>JavaScript, HTML, and CSS</li>
+            </ul>
+            <button class="link-btn" data-launch-app="featured-projects">Featured Projects</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-music theme-music" id="window3" data-app-id="music">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/cd_audio_cd-0.png" alt="" class="title-bar-icon" />
+          <span>Music</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body music-body">
+        <div class="music-top">
+          <img class="music-img" src="https://i.scdn.co/image/ab67616d0000b273d323f6132f7ea0a5bfe17c69" alt="Album cover" />
+          <div class="music-text">
+            <h3>eighteen - Nightcore</h3>
+            <p>PAYWALL</p>
+          </div>
+        </div>
+        <div class="field-row music-progress">
+          <label id="current-time-label" for="range23">00:00</label>
+          <input id="range23" type="range" min="0" max="100" value="0" />
+          <label id="duration-label" for="range23">03:04</label>
+        </div>
+        <div class="controls music-controls">
+          <button id="play-btn">Play</button>
+          <button id="pause-btn">Pause</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-projects hidden-window theme-projects" id="windowProjects" data-app-id="projects">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-0.png" alt="" class="title-bar-icon" />
+          <span>Projects</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body projects-window-body">
+        <div class="projects-toolbar">
+          <p class="projects-title">GitHub: @lroe13</p>
+          <button id="projects-refresh" type="button">Refresh</button>
+        </div>
+        <p id="projects-status" class="projects-status">Loading repositories...</p>
+        <ul id="projects-list" class="projects-list" aria-live="polite"></ul>
+        <div class="projects-footer">
+          <a id="projects-profile-link" href="https://github.com/lroe13" target="_blank" rel="noopener noreferrer">Open full profile</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-featured-projects hidden-window theme-projects" id="windowFeaturedProjects" data-app-id="featured-projects">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-0.png" alt="" class="title-bar-icon" />
+          <span>Featured Projects</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body featured-body">
+        <ul class="featured-grid" role="list" aria-label="Featured projects">
+          <li class="featured-card">
+            <img class="featured-image" src="img/featured-travletime.webp" width="720" height="450" alt="TravleTime journey tracker with a trip timer, start button, and points counter" />
+            <div class="featured-card-body">
+              <h2 class="featured-title">TravleTime</h2>
+              <p class="featured-description">I built a mobile app with Expo and React Native that lets riders time public transit journeys, see how many minutes and points they earned, and compare their ranking with other riders.</p>
+              <a class="featured-link" href="https://github.com/lroe13/travletime" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub: TravleTime">View on GitHub</a>
+            </div>
+          </li>
+          <li class="featured-card">
+            <img class="featured-image" src="img/featured-leaderboard.webp" width="720" height="450" alt="Example leaderboard API response with two player scores" />
+            <div class="featured-card-body">
+              <h2 class="featured-title">Leaderboard API</h2>
+              <p class="featured-description">I built the Spring Boot endpoints for creating leaderboards, submitting scores, and looking up ranks. I implemented JWT authentication and added unit and integration tests. Redis stores scores and SQLite stores user and leaderboard records.</p>
+              <a class="featured-link" href="https://github.com/lroe13/LeaderboardLearning" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub: Leaderboard API">View on GitHub</a>
+            </div>
+          </li>
+          <li class="featured-card">
+            <img class="featured-image" src="img/featured-macropad.webp" width="720" height="450" alt="CAD rendering of the custom macro pad enclosure" />
+            <div class="featured-card-body">
+              <h2 class="featured-title">Custom Macro Pad</h2>
+              <p class="featured-description">I designed the circuit board and enclosure for a four-key macro pad and exported Gerber and STL files. I configured the KMK firmware to map the keys to F13–F16 and the rotary knob to volume control.</p>
+              <a class="featured-link" href="https://github.com/lroe13/OwOMacro" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub: Custom Macro Pad">View on GitHub</a>
+            </div>
+          </li>
+        </ul>
+        <div class="featured-footer">
+          <button class="link-btn" type="button" data-launch-app="projects">All Projects</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-explorer hidden-window theme-projects" id="windowExplorer" data-app-id="explorer">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-0.png" alt="" class="title-bar-icon" />
+          <span>Explorer</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body explorer-body">
+        <div class="explorer-menubar" role="toolbar" aria-label="Explorer menu">
+          <button id="explorer-menu-file" type="button">File</button>
+          <button id="explorer-menu-edit" type="button">Edit</button>
+          <button id="explorer-menu-view" type="button">View</button>
+          <button id="explorer-menu-go" type="button">Go</button>
+          <button id="explorer-menu-favorites" type="button">Favorites</button>
+          <button id="explorer-menu-help" type="button">Help</button>
+        </div>
+        <div class="explorer-toolbar">
+          <button id="explorer-up" type="button">Up</button>
+          <button id="explorer-refresh" type="button">Refresh</button>
+          <span id="explorer-path">/home/lucy/Desktop</span>
+        </div>
+        <ul id="explorer-list" class="tree-view explorer-list"></ul>
+        <pre id="explorer-preview" class="explorer-preview">Select a file to preview.</pre>
+      </div>
+    </div>
+
+    <div class="window hidden-window explorer-dialog-window" id="explorerDialogWindow" role="dialog" aria-modal="true" aria-labelledby="explorer-dialog-title">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/msg_information-0.png" alt="" class="title-bar-icon" />
+          <span id="explorer-dialog-title">Explorer</span>
+        </div>
+      </div>
+      <div class="window-body explorer-dialog-body">
+        <p id="explorer-dialog-message" class="explorer-dialog-message">Enter value</p>
+        <input id="explorer-dialog-input" class="explorer-dialog-input" type="text" autocomplete="off" spellcheck="false" />
+        <div class="explorer-dialog-actions">
+          <button id="explorer-dialog-ok" type="button">OK</button>
+          <button id="explorer-dialog-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-contact hidden-window theme-contact" id="windowContact" data-app-id="contact">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/address_book-0.png" alt="" class="title-bar-icon" />
+          <span>Contact</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <p class="contact-title">Get in touch</p>
+        <ul class="contact-list">
+          <li><strong>Email:</strong> <a href="mailto:roeder.lucas@pm.me">roeder.lucas@pm.me</a></li>
+          <li><strong>GitHub:</strong> @lroe13</li>
+          <li><strong>Based in:</strong> Germany</li>
+        </ul>
+        <div class="buttons-intro">
+          <button class="link-btn" data-url="https://github.com/lroe13">GitHub</button>
+          <button class="link-btn" data-launch-app="projects">Projects</button>
+          <button class="link-btn" data-launch-app="about">About</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-terminal theme-terminal" id="cmd" data-app-id="terminal">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/console_prompt-0.png" alt="" class="title-bar-icon" />
+          <span>Command Line</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body cmd-body">
+        <div class="cmd" id="cmdwind" role="region" aria-label="Terminal output">
+          <div id="cmd-history"></div>
+          <div id="input-line" class="cmd-input-line">
+            <span id="prompt-prefix">C:\Users\Lucy\Desktop&gt;</span>
+            <input type="text" id="commandInput" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-uploader hidden-window theme-projects" id="windowUploader" data-app-id="uploader-tool">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png" alt="" class="title-bar-icon" />
+          <span>Uploader</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body uploader-window-body">
+        <p>Select a local file and import it into <strong>/home/lucy/Desktop/uploads</strong>.</p>
+        <div class="uploader-controls">
+          <button id="desktop-uploader-pick" type="button">Choose File</button>
+          <input id="desktop-uploader-input" type="file" hidden />
+        </div>
+        <p id="desktop-uploader-status" class="uploader-status">Ready</p>
+      </div>
+    </div>
+
+    <div class="window app-window pos-notepad hidden-window theme-about" id="windowNotepad" data-app-id="notepad">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/file_lines-0.png" alt="" class="title-bar-icon" />
+          <span>Notepad</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body notepad-body">
+        <div class="notepad-toolbar" role="toolbar" aria-label="Notepad tools">
+          <input id="notepad-path" class="notepad-path" type="text" value="/home/lucy/Desktop/notes.txt" spellcheck="false" aria-label="Notepad file path" />
+          <button id="notepad-new" type="button">New</button>
+          <button id="notepad-open" type="button">Open</button>
+          <button id="notepad-save" type="button">Save</button>
+          <button id="notepad-download" type="button">Download</button>
+          <button id="notepad-wrap" type="button">Wrap: On</button>
+        </div>
+        <div class="notepad-findbar">
+          <input id="notepad-find-query" class="notepad-find-query" type="text" spellcheck="false" placeholder="Find text" aria-label="Find text" />
+          <button id="notepad-find-next" type="button">Find Next</button>
+        </div>
+        <textarea id="notepad-editor" class="notepad-editor" spellcheck="false" aria-label="Notepad editor">Type your notes here...</textarea>
+        <div id="notepad-status" class="notepad-status" aria-live="polite">Ready</div>
+      </div>
+    </div>
+
+    <div class="window app-window pos-browser hidden-window theme-browser" id="windowBrowser" data-app-id="browser">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/msie1-4.png" alt="" class="title-bar-icon" />
+          <span>Browser</span>
+        </div>
+        <div class="title-bar-controls">
+          <button class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body browser-body">
+        <div class="browser-tabs-row" role="tablist" aria-label="Browser tabs">
+          <div id="browser-tab-list" class="browser-tab-list"></div>
+          <button id="browser-new-tab" type="button" class="browser-new-tab" aria-label="New tab">+</button>
+        </div>
+        <div class="browser-toolbar" role="toolbar" aria-label="Browser controls">
+          <button id="browser-back" type="button" aria-label="Back">Back</button>
+          <button id="browser-forward" type="button" aria-label="Forward">Forward</button>
+          <button id="browser-refresh" type="button" aria-label="Refresh">Refresh</button>
+          <button id="browser-home" type="button" aria-label="Home">Home</button>
+          <input id="browser-address" type="text" spellcheck="false" autocomplete="off" placeholder="Enter a URL" aria-label="Address" />
+          <button id="browser-go" type="button" aria-label="Go">Go</button>
+        </div>
+        <div class="browser-viewport-wrap">
+          <iframe id="browser-viewport" class="browser-viewport" title="In-page browser viewport" referrerpolicy="no-referrer" loading="eager"></iframe>
+        </div>
+        <div id="browser-status" class="browser-status" aria-live="polite">Ready</div>
+      </div>
+    </div>
+
+    <div class="window hidden-window notepad-dialog-window" id="notepadDialogWindow" role="dialog" aria-modal="true" aria-labelledby="notepad-dialog-title">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <img src="https://win98icons.alexmeub.com/icons/png/file_lines-0.png" alt="" class="title-bar-icon" />
+          <span id="notepad-dialog-title">Notepad</span>
+        </div>
+      </div>
+      <div class="window-body notepad-dialog-body">
+        <p id="notepad-dialog-message" class="notepad-dialog-message">Select a file path.</p>
+        <div class="notepad-dialog-toolbar">
+          <button id="notepad-dialog-up" type="button">Up</button>
+          <button id="notepad-dialog-refresh" type="button">Refresh</button>
+        </div>
+        <input id="notepad-dialog-input" class="notepad-dialog-input" type="text" spellcheck="false" autocomplete="off" aria-label="Notepad dialog path" />
+        <ul id="notepad-dialog-list" class="tree-view notepad-dialog-list" aria-label="Files"></ul>
+        <p id="notepad-dialog-status" class="notepad-dialog-status">Ready</p>
+        <div class="notepad-dialog-actions">
+          <button id="notepad-dialog-ok" type="button">OK</button>
+          <button id="notepad-dialog-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="desktop-uploader-shortcut" class="desktop-corner-shortcut" type="button" aria-label="Open uploader">
+      <img src="https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png" alt="" />
+      <span>Uploader</span>
+    </button>
+
+    <div id="taskbar">
+      <div id="start-button-cnt">
+        <button id="start-button" class="start-button" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <img src="img/wni98.png" alt="Start" />
+          <span class="start-button-text">Start</span>
+        </button>
+      </div>
+      <div id="taskbar-windows"></div>
+      <div id="time">00:00</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var script = document.createElement("script");
+      if (window.location.protocol === "file:") {
+        script.src = "script.local.js";
+      } else {
+        script.type = "module";
+        script.src = "js/init.js";
+      }
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>
